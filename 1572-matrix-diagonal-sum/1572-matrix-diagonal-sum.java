@@ -1,19 +1,17 @@
 class Solution {
     public int diagonalSum(int[][] mat) {
         int n = mat.length;
-        int sum = 0;
+        int ans = 0;
         
         for (int i = 0; i < n; i++) {
-            // Add primary diagonal element
-            sum += mat[i][i];
-            
-            // Add secondary diagonal element if it's not the exact same center cell
-            if (i != n - 1 - i) {
-                sum += mat[i][n - 1 - i];
+            ans += mat[i][i];
             }
+        for (int i =0;i<n;i++){
+            ans += mat[i][n-1-i];
         }
-        
-        return sum;
+        if (n % 2 == 1)
+        ans -= mat[n/2][n/2];
+         return ans;
     }
 }
 
